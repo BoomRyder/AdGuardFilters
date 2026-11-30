@@ -2,12 +2,13 @@ name: Update Filters
 on: 
   workflow_dispatch:
   schedule:
-  - cron: 0 */8 * * *
+  - cron: 0 */12 * * *
 
 env:
   TZ: Asia/Shanghai
-  SINGBOX_VERSION: 1.12.12
-  MIHOMO_VERSION: 1.19.16
+
+permissions:
+  contents: write
 
 jobs:
   Update_Filters:
@@ -17,21 +18,10 @@ jobs:
       - name: Checkout Repo
         uses: actions/checkout@v7
       
-      - name: Checkout domain-list-community
-        uses: actions/checkout@v7
-        with:
-          repository: v2fly/domain-list-community
-          path: domain-list-community
-
       - name: Setup Python
         uses: actions/setup-python@v7
         with:
           python-version: '3.14'
-      
-      - name: Setup Go
-        uses: actions/setup-go@v7
-        with:
-          go-version-file: domain-list-community/go.mod
 
       - name: Cache pip
         uses: actions/cache@v6
@@ -43,8 +33,6 @@ jobs:
 
       - name: Install Dependencies
         run: |
-          sudo apt-get update -y
-          sudo apt-get install -y wget gzip
           sudo timedatectl set-timezone "$TZ"
           python -m pip install --upgrade pip
           pip install -U tld IPy dnspython httpx loguru
@@ -104,43 +92,6 @@ jobs:
             echo "- 上游源下载失败: $(test -f .cache/failed_sources.txt && paste -sd', ' .cache/failed_sources.txt || echo 无)"
           } >> $GITHUB_STEP_SUMMARY
 
-      - name: Compile Sing-Box filters
-        if: steps.update.outputs.updated == 'true'
-        run: |
-          wget https://github.com/SagerNet/sing-box/releases/download/v${{env.SINGBOX_VERSION}}/sing-box-${{env.SINGBOX_VERSION}}-linux-amd64.tar.gz
-          tar -zxvf sing-box-${{env.SINGBOX_VERSION}}-linux-amd64.tar.gz
-          chmod +x sing-box-${{env.SINGBOX_VERSION}}-linux-amd64/sing-box
-          ./sing-box-${{env.SINGBOX_VERSION}}-linux-amd64/sing-box rule-set compile --output .cache/out/adblocksingbox.srs     .cache/out/adblocksingbox.json
-          ./sing-box-${{env.SINGBOX_VERSION}}-linux-amd64/sing-box rule-set compile --output .cache/out/adblocksingboxlite.srs .cache/out/adblocksingboxlite.json
-          rm -rf sing-box*
-      
-      - name: Compile mihomo filters
-        if: steps.update.outputs.updated == 'true'
-        run: |
-          wget https://github.com/MetaCubeX/mihomo/releases/download/v${{env.MIHOMO_VERSION}}/mihomo-linux-amd64-v${{env.MIHOMO_VERSION}}.gz
-          gzip -d mihomo-linux-amd64-v${{env.MIHOMO_VERSION}}.gz
-          chmod +x mihomo-linux-amd64-v${{env.MIHOMO_VERSION}}
-          ./mihomo-linux-amd64-v${{env.MIHOMO_VERSION}} convert-ruleset domain yaml .cache/out/adblockmihomo.yaml     .cache/out/adblockmihomo.mrs
-          ./mihomo-linux-amd64-v${{env.MIHOMO_VERSION}} convert-ruleset domain yaml .cache/out/adblockmihomolite.yaml .cache/out/adblockmihomolite.mrs
-          rm -rf mihomo*
-      
-      - name: Compile v2ray/xray filters
-        if: steps.update.outputs.updated == 'true'
-        run: |
-          mkdir -p domain-list-community/adblock
-          cp .cache/out/adblockv2ray.txt domain-list-community/adblock/category-ads-all
-          cd domain-list-community
-          go run ./ --datapath=adblock
-          cd ..
-          cp domain-list-community/dlc.dat .cache/out/adblockv2ray.dat
-          mkdir -p domain-list-community/adblocklite
-          cp .cache/out/adblockv2raylite.txt domain-list-community/adblocklite/category-ads-all
-          cd domain-list-community
-          go run ./ --datapath=adblocklite
-          cd ..
-          cp domain-list-community/dlc.dat .cache/out/adblockv2raylite.dat
-          rm -rf domain-list-community
-      
       - name: Upload rules to release
         if: steps.update.outputs.updated == 'true'
         uses: softprops/action-gh-release@v3

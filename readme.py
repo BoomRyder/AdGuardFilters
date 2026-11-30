@@ -1,4 +1,4 @@
-﻿import re
+import re
 import os
 from typing import List
 
@@ -18,6 +18,7 @@ class ReadMe(object):
     def __init__(self, filename:str):
         self.filename = filename
         self.ruleList:List[Rule] = []
+        self.repo = "BoomRyder/adblockfilters"
         self.proxyList = [
             "",
             "https://gh-proxy.com",
@@ -55,20 +56,20 @@ class ReadMe(object):
         link = ""
 
         if tag == "rule":
-            link += " [原始链接](https://raw.githubusercontent.com/217heidai/adblockfilters/dist/%s) |" % (fileName)
+            link += " [原始链接](https://raw.githubusercontent.com/%s/dist/%s) |" % (self.repo, fileName)
 
             for i in range(1, len(self.proxyList)):
                 proxy = self.proxyList[i]
-                link += " [加速链接%d](%s/https://raw.githubusercontent.com/217heidai/adblockfilters/dist/%s) |" % (i, proxy, fileName)
+                link += " [加速链接%d](%s/https://raw.githubusercontent.com/%s/dist/%s) |" % (i, proxy, self.repo, fileName)
         else:
             if url:
                 link += " [原始链接](%s) |" % (url)
             else:
-                link += " [原始链接](https://github.com/217heidai/adblockfilters/releases/download/%s/%s) |" % (tag, fileName)
+                link += " [原始链接](https://github.com/%s/releases/download/%s/%s) |" % (self.repo, tag, fileName)
 
             for i in range(1, len(self.proxyList)):
                 proxy = self.proxyList[i]
-                link += " [加速链接%d](%s/https://github.com/217heidai/adblockfilters/releases/download/%s/%s) |" % (i, proxy, tag, fileName)
+                link += " [加速链接%d](%s/https://github.com/%s/releases/download/%s/%s) |" % (i, proxy, self.repo, tag, fileName)
 
         return link
 
@@ -79,7 +80,7 @@ class ReadMe(object):
 
         with open(self.filename, 'a') as f:
             f.write("# AdBlock DNS Filters\n")
-            f.write("去广告合并规则，每8个小时更新一次。  \n")
+            f.write("去广告合并规则，每12个小时更新一次。  \n")
             f.write("个人收藏了不少广告过滤规则，但是每次往新设备添加的时候很是头疼，于是写了这个项目，定时自动获取各规则源更新，生成合并规则库。\n")
             f.write("\n")
 
@@ -109,44 +110,14 @@ class ReadMe(object):
             f.write("| 规则1' |" + self.__subscribeLink("adblockdnslite.txt", "rule") + " AdGuard、AdGuard Home 等 |\n")
             f.write("| 规则2 |" + self.__subscribeLink("adblockfilters.txt", "rule") + " AdGuard 等 |\n")
             f.write("| 规则2' |" + self.__subscribeLink("adblockfilterslite.txt", "rule") + " AdGuard 等 |\n")
-            f.write("| 规则3 |" + self.__subscribeLink("adblockdomain.txt", "rule") + " InviZible Pro、personalDNSfilter |\n")
-            f.write("| 规则3' |" + self.__subscribeLink("adblockdomainlite.txt", "rule") + " InviZible Pro、personalDNSfilter |\n")
-            f.write("| 规则4 |" + self.__subscribeLink("adblockdnsmasq.txt", "rule") + " DNSMasq |\n")
-            f.write("| 规则4' |" + self.__subscribeLink("adblockdnsmasqlite.txt", "rule") + " DNSMasq |\n")
-            f.write("| 规则5 |" + self.__subscribeLink("adblocksmartdns.conf", "rule") + " SmartDNS |\n")
-            f.write("| 规则5' |" + self.__subscribeLink("adblocksmartdnslite.conf", "rule") + " SmartDNS |\n")
-            f.write("| 规则6 |" + self.__subscribeLink("adblockclash.list", "rule") + " Shadowrocket |\n")
-            f.write("| 规则6' |" + self.__subscribeLink("adblockclashlite.list", "rule") + " Shadowrocket |\n")
-            f.write("| 规则7 |" + self.__subscribeLink("adblockshadowrocket.sgmodule", "rule") + " Shadowrocket Module |\n")
-            f.write("| 规则7' |" + self.__subscribeLink("adblockshadowrocketlite.sgmodule", "rule") + " Shadowrocket Module |\n")
-            f.write("| 规则8 |" + self.__subscribeLink("adblockqx.conf", "rule") + " QuantumultX |\n")
-            f.write("| 规则8' |" + self.__subscribeLink("adblockqxlite.conf", "rule") + " QuantumultX |\n")
-            f.write("| 规则9 |" + self.__subscribeLink("adblockmihomo.yaml", "rule") + " Clash Meta(Mihomo) yaml |\n")
-            f.write("| 规则9' |" + self.__subscribeLink("adblockmihomolite.yaml", "rule") + " Clash Meta(Mihomo) yaml |\n")
-            f.write("| 规则10 |" + self.__subscribeLink("adblockmihomo.mrs", "rule") + " Clash Meta(Mihomo) mrs |\n")
-            f.write("| 规则10' |" + self.__subscribeLink("adblockmihomolite.mrs", "rule") + " Clash Meta(Mihomo) mrs |\n")
-            f.write("| 规则11 |" + self.__subscribeLink("adblockhosts.txt", "rule") + " Hosts |\n")
-            f.write("| 规则11' |" + self.__subscribeLink("adblockhostslite.txt", "rule") + " Hosts |\n")
-            f.write("| 规则12 |" + self.__subscribeLink("adblocksingbox.json", "rule") + " sing-box 1.12+ json |\n")
-            f.write("| 规则12' |" + self.__subscribeLink("adblocksingboxlite.json", "rule") + " sing-box 1.12+ json |\n")
-            f.write("| 规则13 |" + self.__subscribeLink("adblocksingbox.srs", "rule") + " sing-box 1.12+ srs |\n")
-            f.write("| 规则13' |" + self.__subscribeLink("adblocksingboxlite.srs", "rule") + " sing-box 1.12+ srs |\n")
-            f.write("| 规则14 |" + self.__subscribeLink("adblockloon.list", "rule") + " Loon |\n")
-            f.write("| 规则14' |" + self.__subscribeLink("adblockloonlite.list", "rule") + " Loon |\n")
-            f.write("| 规则15 |" + self.__subscribeLink("adblocksurge.list", "rule") + " Surge |\n")
-            f.write("| 规则15' |" + self.__subscribeLink("adblocksurgelite.list", "rule") + " Surge |\n")
-            f.write("| 规则16 |" + self.__subscribeLink("adblockmosdns.txt", "rule") + " MosDNS |\n")
-            f.write("| 规则16' |" + self.__subscribeLink("adblockmosdnslite.txt", "rule") + " MosDNS |\n")
-            f.write("| 规则17 |" + self.__subscribeLink("adblockv2ray.dat", "rule") + " V2ray、Xray(category-ads-all) |\n")
-            f.write("| 规则17' |" + self.__subscribeLink("adblockv2raylite.dat", "rule") + " V2ray、Xray(category-ads-all) |\n")
             f.write("\n")
 
             f.write("## 上游规则源\n")
             f.write("1. 感谢各位广告过滤规则维护大佬们的辛苦付出。\n")
-            f.write("2. 不再引用[anti-AD](https://anti-ad.net/adguard.txt)、[yhosts](https://raw.githubusercontent.com/VeleSila/yhosts/master/hosts.txt)，具体原因见[Mosney/anti-anti-AD](https://github.com/Mosney/anti-anti-AD)。\n")
-            f.write("3. 移除[Notracking blocklist](https://raw.githubusercontent.com/notracking/hosts-blocklists/master/adblock/adblock.txt)，原项目[已停止维护](https://github.com/notracking/hosts-blocklists/issues/900)。\n")
-            f.write("4. 移除[ADgk](https://raw.githubusercontent.com/banbendalao/ADgk/master/ADgk.txt)、[SmartTV Blocklist](https://raw.githubusercontent.com/Perflyst/PiHoleBlocklist/master/SmartTV-AGH.txt)、[1024 hosts](https://raw.githubusercontent.com/Goooler/1024_hosts/master/hosts)、[ad-wars hosts](https://raw.githubusercontent.com/jdlingyu/ad-wars/master/hosts)规则长时间未更新。\n")
-            f.write("5. 不再引用[NEO DEV HOST](https://github.com/neodevpro/neodevhost/blob/master/lite_adblocker)，原因见[Issues 85](https://github.com/217heidai/adblockfilters/issues/85)。\n")
+            f.write("2. 重新引用 [anti-AD](https://github.com/privacy-protection-tools/anti-AD) 与 [NEO DEV HOST](https://github.com/neodevpro/neodevhost)。NEO 的 lite_adblocker 已不存在，改用 adblocker。\n")
+            f.write("3. 不再引用[yhosts](https://raw.githubusercontent.com/VeleSila/yhosts/master/hosts.txt)，具体原因见[Mosney/anti-anti-AD](https://github.com/Mosney/anti-anti-AD)。\n")
+            f.write("4. 移除[Notracking blocklist](https://raw.githubusercontent.com/notracking/hosts-blocklists/master/adblock/adblock.txt)，原项目[已停止维护](https://github.com/notracking/hosts-blocklists/issues/900)。\n")
+            f.write("5. 移除[ADgk](https://raw.githubusercontent.com/banbendalao/ADgk/master/ADgk.txt)、[SmartTV Blocklist](https://raw.githubusercontent.com/Perflyst/PiHoleBlocklist/master/SmartTV-AGH.txt)、[1024 hosts](https://raw.githubusercontent.com/Goooler/1024_hosts/master/hosts)、[ad-wars hosts](https://raw.githubusercontent.com/jdlingyu/ad-wars/master/hosts)规则长时间未更新。\n")
             f.write("6. 不再引用[xinggsf rule](https://raw.githubusercontent.com/xinggsf/Adblock-Plus-Rule/master/rule.txt)、[1Hosts (Lite)](https://raw.githubusercontent.com/badmojr/1Hosts/master/Lite/adblock.txt)、[Hblock](https://hblock.molinero.dev/hosts_adblock.txt)，误杀较多。\n")
             f.write("\n")
 
@@ -162,4 +133,4 @@ class ReadMe(object):
             f.write("\n")
 
             f.write("## Star History\n")
-            f.write("[![Star History Chart](https://star-history.dera.page/svg?repos=217heidai/adblockfilters)](https://star-history.dera.page/#217heidai/adblockfilters)\n")
+            f.write("[![Star History Chart](https://star-history.dera.page/svg?repos=%s)](https://star-history.dera.page/#%s)\n" % (self.repo, self.repo))
