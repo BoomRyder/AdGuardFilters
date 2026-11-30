@@ -10,6 +10,9 @@ env:
   SMARTDNS_PATH: /tmp/smartdns
   DB_URL: https://github.com/217heidai/adblockfilters/releases/download/domain/domain.db
 
+permissions:
+  contents: write
+
 jobs:
   Generate_Blacklist:
     runs-on: ubuntu-latest
