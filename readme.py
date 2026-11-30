@@ -18,7 +18,7 @@ class ReadMe(object):
     def __init__(self, filename:str):
         self.filename = filename
         self.ruleList:List[Rule] = []
-        self.repo = "BoomRyder/adblockfilters"
+        self.repo = "BoomRyder/AdGuardFilters"
         self.proxyList = [
             "",
             "https://gh-proxy.com",
@@ -79,20 +79,15 @@ class ReadMe(object):
             os.remove(self.filename)
 
         with open(self.filename, 'a') as f:
-            f.write("# AdBlock DNS Filters\n")
-            f.write("去广告合并规则，每12个小时更新一次。  \n")
-            f.write("个人收藏了不少广告过滤规则，但是每次往新设备添加的时候很是头疼，于是写了这个项目，定时自动获取各规则源更新，生成合并规则库。\n")
-            f.write("\n")
-
-            f.write("## 重要公告\n")
-            f.write("1. 20261120：为解决仓库不断膨胀变大问题，本项目调整了存储结构，后续生成的规则文件将通过 dist 分支和 Releases 分发。请及时更新订阅链接！！！\n")
+            f.write("# AdGuard Filters\n")
+            f.write("从 [217heidai/adblockfilters](https://github.com/217heidai/adblockfilters) fork，按个人使用调整了规则。每 12 小时合并一次，只维护规则1（AdGuard Home）和规则2（AdGuard 浏览器），并加回 anti-AD、NEO DEV HOST。\n")
             f.write("\n")
 
             f.write("## 说明\n")
-            f.write("1. 定时从上游各规则源获取更新，合并去重。\n")
-            f.write("2. 使用国内、国外各 3 组 DNS 服务，分别对上游各规则源拦截的域名进行解析，去除已无法解析的域名。（上游各规则源中存在大量已无法解析的域名，无需加入拦截规则）\n")
-            f.write("3. 本项目仅对上游规则进行合并、去重、去除无效域名，不做任何修改。如发现误拦截情况，可临时添加放行规则（如 `@@||www.example.com^$important`），并向上游规则反馈。\n")
-            f.write("4. 规则文件托管于 GitHub Releases，加速通道为 gh-proxy.com / ghfast.top / github.boki.moe，请根据网络情况选择。手机浏览器（Via、X）订阅失败时请改用直链列。\n")
+            f.write("1. 从上游拉取规则，合并去重，并去掉已无法解析的域名。\n")
+            f.write("2. AdGuard Home 只订阅规则1。AdGuard App 订阅规则1 + 规则2。数量超限时用对应的 Lite。\n")
+            f.write("3. 误拦的域名写入 `rules/white.txt`，一行一个。\n")
+            f.write("4. 生成结果在 `dist` 分支，并同步到 Releases。加速可用 gh-proxy.com、ghfast.top、github.boki.moe。\n")
             f.write("\n")
 
             f.write("## 订阅链接\n")
@@ -113,12 +108,7 @@ class ReadMe(object):
             f.write("\n")
 
             f.write("## 上游规则源\n")
-            f.write("1. 感谢各位广告过滤规则维护大佬们的辛苦付出。\n")
-            f.write("2. 重新引用 [anti-AD](https://github.com/privacy-protection-tools/anti-AD) 与 [NEO DEV HOST](https://github.com/neodevpro/neodevhost)。NEO 的 lite_adblocker 已不存在，改用 adblocker。\n")
-            f.write("3. 不再引用[yhosts](https://raw.githubusercontent.com/VeleSila/yhosts/master/hosts.txt)，具体原因见[Mosney/anti-anti-AD](https://github.com/Mosney/anti-anti-AD)。\n")
-            f.write("4. 移除[Notracking blocklist](https://raw.githubusercontent.com/notracking/hosts-blocklists/master/adblock/adblock.txt)，原项目[已停止维护](https://github.com/notracking/hosts-blocklists/issues/900)。\n")
-            f.write("5. 移除[ADgk](https://raw.githubusercontent.com/banbendalao/ADgk/master/ADgk.txt)、[SmartTV Blocklist](https://raw.githubusercontent.com/Perflyst/PiHoleBlocklist/master/SmartTV-AGH.txt)、[1024 hosts](https://raw.githubusercontent.com/Goooler/1024_hosts/master/hosts)、[ad-wars hosts](https://raw.githubusercontent.com/jdlingyu/ad-wars/master/hosts)规则长时间未更新。\n")
-            f.write("6. 不再引用[xinggsf rule](https://raw.githubusercontent.com/xinggsf/Adblock-Plus-Rule/master/rule.txt)、[1Hosts (Lite)](https://raw.githubusercontent.com/badmojr/1Hosts/master/Lite/adblock.txt)、[Hblock](https://hblock.molinero.dev/hosts_adblock.txt)，误杀较多。\n")
+            f.write("在上游列表之外加回 [anti-AD](https://github.com/privacy-protection-tools/anti-AD) 与 [NEO DEV HOST](https://github.com/neodevpro/neodevhost)。NEO 的 lite_adblocker 已不存在，使用 adblocker。\n")
             f.write("\n")
 
             tmp = "| 规则 | 类型 | 原始链接 |"
@@ -131,6 +121,3 @@ class ReadMe(object):
             for rule in self.ruleList:
                 f.write("| %s | %s |%s %s |\n" % (rule.name, rule.type, self.__subscribeLink(rule.filename, "source", rule.url), rule.latest))
             f.write("\n")
-
-            f.write("## Star History\n")
-            f.write("[![Star History Chart](https://star-history.dera.page/svg?repos=%s)](https://star-history.dera.page/#%s)\n" % (self.repo, self.repo))
