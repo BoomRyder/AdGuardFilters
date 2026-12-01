@@ -1,5 +1,5 @@
 # AdGuard Filters
-从 [217heidai/adblockfilters](https://github.com/217heidai/adblockfilters) fork，按个人使用调整了规则。每 12 小时合并一次，只维护规则1（AdGuard Home）和规则2（AdGuard 浏览器），并加回 anti-AD、NEO DEV HOST。
+从 [217heidai/adblockfilters](https://github.com/217heidai/adblockfilters) fork，按个人使用调整了规则。每 12 小时合并一次，只维护规则1（AdGuard Home）和规则2（AdGuard 浏览器）。
 
 ## 说明
 1. 从上游拉取规则，合并去重，并去掉已无法解析的域名。
@@ -19,7 +19,6 @@
 | 规则2' | [原始链接](https://raw.githubusercontent.com/BoomRyder/AdGuardFilters/dist/adblockfilterslite.txt) | [加速链接1](https://gh-proxy.com/https://raw.githubusercontent.com/BoomRyder/AdGuardFilters/dist/adblockfilterslite.txt) | [加速链接2](https://ghfast.top/https://raw.githubusercontent.com/BoomRyder/AdGuardFilters/dist/adblockfilterslite.txt) | [加速链接3](https://github.boki.moe/https://raw.githubusercontent.com/BoomRyder/AdGuardFilters/dist/adblockfilterslite.txt) | AdGuard 等 |
 
 ## 上游规则源
-在上游列表之外加回 [anti-AD](https://github.com/privacy-protection-tools/anti-AD) 与 [NEO DEV HOST](https://github.com/neodevpro/neodevhost)。NEO 的 lite_adblocker 已不存在，使用 adblocker。
 
 | 规则 | 类型 | 原始链接 | 加速链接1 | 加速链接2 | 加速链接3 | 更新日期 |
 |:-|:-|:-|:-|:-|:-|:-|
