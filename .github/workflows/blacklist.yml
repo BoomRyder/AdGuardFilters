@@ -2,7 +2,8 @@ name: Generate Blacklist
 on: 
   workflow_dispatch:
   schedule:
-  - cron: 0 1 * * *
+    - cron: "44 7 * * *"
+      timezone: Asia/Shanghai
 
 env:
   TZ: Asia/Shanghai

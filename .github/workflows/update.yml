@@ -2,7 +2,8 @@ name: Update Filters
 on: 
   workflow_dispatch:
   schedule:
-  - cron: 0 */12 * * *
+    - cron: "55 5,17 * * *"
+      timezone: Asia/Shanghai
 
 env:
   TZ: Asia/Shanghai
