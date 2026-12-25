@@ -7,7 +7,11 @@ from loguru import logger
 class Rule(object):
     def __init__(self, name:str, type:str, url:str, latest:str, update:bool=False):
         self.name = name
-        self.filename = self.name.replace(' ', '_') + '.txt'
+        # GitHub 会改写资源名里的撇号，上传时会被判定为歧义文件
+        safeName = self.name.replace(' ', '_')
+        for apostrophe in ("'", "\u2018", "\u2019"):
+            safeName = safeName.replace(apostrophe, '')
+        self.filename = safeName + '.txt'
         self.type = type
         self.url = url
         self.latest = latest
@@ -29,7 +33,7 @@ class ReadMe(object):
     def getRules(self) -> List[Rule]:
         logger.info("resolve readme...")
         self.ruleList = []
-        with open(self.filename, "r") as f:
+        with open(self.filename, "r", encoding="utf-8") as f:
             for line in f:
                 line = line.replace('\r', '').replace('\n', '')
                 if line.find('|')==0 and line.rfind('|')==len(line)-1:
@@ -78,21 +82,16 @@ class ReadMe(object):
         if os.path.exists(self.filename):
             os.remove(self.filename)
 
-        with open(self.filename, 'a') as f:
+        with open(self.filename, 'a', encoding='utf-8', newline='\n') as f:
             f.write("# AdGuard Filters\n")
-            f.write("从 [217heidai/adblockfilters](https://github.com/217heidai/adblockfilters) fork，按个人使用调整了规则。每 12 小时合并一次，只维护规则1（AdGuard Home）和规则2（AdGuard 浏览器），并加回 anti-AD、NEO DEV HOST。\n")
+            f.write("从 [217heidai/adblockfilters](https://github.com/217heidai/adblockfilters) fork，按个人使用调整。大约每 12 小时合并一次。\n")
             f.write("\n")
 
-            f.write("## 说明\n")
-            f.write("1. 从上游拉取规则，合并去重，并去掉已无法解析的域名。\n")
-            f.write("2. AdGuard Home 只订阅规则1。AdGuard App 订阅规则1 + 规则2。数量超限时用对应的 Lite。\n")
-            f.write("3. 误拦的域名写入 `rules/white.txt`，一行一个。\n")
-            f.write("4. 生成结果在 `dist` 分支，并同步到 Releases。加速可用 gh-proxy.com、ghfast.top、github.boki.moe。\n")
-            f.write("\n")
-
-            f.write("## 订阅链接\n")
-            f.write("1. 规则x’为规则x的 Lite 版，仅针对国内域名拦截，体积较小（如添加完整规则报错数量限制，请尝试 Lite 规则）\n")
-            f.write("2. AdGuard 等浏览器插件使用规则1 + 规则2（规则2为规则1的补充，仅适用浏览器插件）\n")
+            f.write("## 订阅\n")
+            f.write("- AdGuard Home 用规则1。条数超限时改用规则1'。\n")
+            f.write("- AdGuard 浏览器插件用规则1 + 规则2。条数超限时改用对应的 Lite。\n")
+            f.write("- 规则1' / 规则2' 只拦截国内域名，体积更小。\n")
+            f.write("- 生成结果在 `dist` 分支，并同步到 Releases。加速可用 gh-proxy.com、ghfast.top、github.boki.moe。\n")
             f.write("\n")
             tmp = "| 规则 | 原始链接 |"
             for i in range(1, len(self.proxyList)):
@@ -105,6 +104,12 @@ class ReadMe(object):
             f.write("| 规则1' |" + self.__subscribeLink("adblockdnslite.txt", "rule") + " AdGuard、AdGuard Home 等 |\n")
             f.write("| 规则2 |" + self.__subscribeLink("adblockfilters.txt", "rule") + " AdGuard 等 |\n")
             f.write("| 规则2' |" + self.__subscribeLink("adblockfilterslite.txt", "rule") + " AdGuard 等 |\n")
+            f.write("\n")
+
+            f.write("## 维护\n")
+            f.write("- 从上游拉取规则，合并去重，并去掉已无法解析的域名。\n")
+            f.write("- 只维护规则1和规则2，并保留 anti-AD、NEO DEV HOST。\n")
+            f.write("- 误拦的域名写入 `rules/white.txt`，一行一个。\n")
             f.write("\n")
 
             f.write("## 上游规则源\n")

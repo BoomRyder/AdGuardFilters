@@ -1,15 +1,11 @@
 # AdGuard Filters
-从 [217heidai/adblockfilters](https://github.com/217heidai/adblockfilters) fork，按个人使用调整了规则。每 12 小时合并一次，只维护规则1（AdGuard Home）和规则2（AdGuard 浏览器），并加回 anti-AD、NEO DEV HOST。
+从 [217heidai/adblockfilters](https://github.com/217heidai/adblockfilters) fork，按个人使用调整。大约每 12 小时合并一次。
 
-## 说明
-1. 从上游拉取规则，合并去重，并去掉已无法解析的域名。
-2. AdGuard Home 只订阅规则1。AdGuard App 订阅规则1 + 规则2。数量超限时用对应的 Lite。
-3. 误拦的域名写入 `rules/white.txt`，一行一个。
-4. 生成结果在 `dist` 分支，并同步到 Releases。加速可用 gh-proxy.com、ghfast.top、github.boki.moe。
-
-## 订阅链接
-1. 规则x’为规则x的 Lite 版，仅针对国内域名拦截，体积较小（如添加完整规则报错数量限制，请尝试 Lite 规则）
-2. AdGuard 等浏览器插件使用规则1 + 规则2（规则2为规则1的补充，仅适用浏览器插件）
+## 订阅
+- AdGuard Home 用规则1。条数超限时改用规则1'。
+- AdGuard 浏览器插件用规则1 + 规则2。条数超限时改用对应的 Lite。
+- 规则1' / 规则2' 只拦截国内域名，体积更小。
+- 生成结果在 `dist` 分支，并同步到 Releases。加速可用 gh-proxy.com、ghfast.top、github.boki.moe。
 
 | 规则 | 原始链接 | 加速链接1 | 加速链接2 | 加速链接3 | 适配说明 |
 |:-|:-|:-|:-|:-|:-|
@@ -17,6 +13,11 @@
 | 规则1' | [原始链接](https://raw.githubusercontent.com/BoomRyder/AdGuardFilters/dist/adblockdnslite.txt) | [加速链接1](https://gh-proxy.com/https://raw.githubusercontent.com/BoomRyder/AdGuardFilters/dist/adblockdnslite.txt) | [加速链接2](https://ghfast.top/https://raw.githubusercontent.com/BoomRyder/AdGuardFilters/dist/adblockdnslite.txt) | [加速链接3](https://github.boki.moe/https://raw.githubusercontent.com/BoomRyder/AdGuardFilters/dist/adblockdnslite.txt) | AdGuard、AdGuard Home 等 |
 | 规则2 | [原始链接](https://raw.githubusercontent.com/BoomRyder/AdGuardFilters/dist/adblockfilters.txt) | [加速链接1](https://gh-proxy.com/https://raw.githubusercontent.com/BoomRyder/AdGuardFilters/dist/adblockfilters.txt) | [加速链接2](https://ghfast.top/https://raw.githubusercontent.com/BoomRyder/AdGuardFilters/dist/adblockfilters.txt) | [加速链接3](https://github.boki.moe/https://raw.githubusercontent.com/BoomRyder/AdGuardFilters/dist/adblockfilters.txt) | AdGuard 等 |
 | 规则2' | [原始链接](https://raw.githubusercontent.com/BoomRyder/AdGuardFilters/dist/adblockfilterslite.txt) | [加速链接1](https://gh-proxy.com/https://raw.githubusercontent.com/BoomRyder/AdGuardFilters/dist/adblockfilterslite.txt) | [加速链接2](https://ghfast.top/https://raw.githubusercontent.com/BoomRyder/AdGuardFilters/dist/adblockfilterslite.txt) | [加速链接3](https://github.boki.moe/https://raw.githubusercontent.com/BoomRyder/AdGuardFilters/dist/adblockfilterslite.txt) | AdGuard 等 |
+
+## 维护
+- 从上游拉取规则，合并去重，并去掉已无法解析的域名。
+- 只维护规则1和规则2，并保留 anti-AD、NEO DEV HOST。
+- 误拦的域名写入 `rules/white.txt`，一行一个。
 
 ## 上游规则源
 在上游列表之外加回 [anti-AD](https://github.com/privacy-protection-tools/anti-AD) 与 [NEO DEV HOST](https://github.com/neodevpro/neodevhost)。NEO 的 lite_adblocker 已不存在，使用 adblocker。
@@ -31,7 +32,7 @@
 | halflife ad | filter | [原始链接](https://raw.githubusercontent.com/sbwml/halflife-list/master/ad.txt) | [加速链接1](https://gh-proxy.com/https://github.com/BoomRyder/AdGuardFilters/releases/download/source/halflife_ad.txt) | [加速链接2](https://ghfast.top/https://github.com/BoomRyder/AdGuardFilters/releases/download/source/halflife_ad.txt) | [加速链接3](https://github.boki.moe/https://github.com/BoomRyder/AdGuardFilters/releases/download/source/halflife_ad.txt) | 2026/12/14 |
 | AdGuard DNS filter | filter | [原始链接](https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt) | [加速链接1](https://gh-proxy.com/https://github.com/BoomRyder/AdGuardFilters/releases/download/source/AdGuard_DNS_filter.txt) | [加速链接2](https://ghfast.top/https://github.com/BoomRyder/AdGuardFilters/releases/download/source/AdGuard_DNS_filter.txt) | [加速链接3](https://github.boki.moe/https://github.com/BoomRyder/AdGuardFilters/releases/download/source/AdGuard_DNS_filter.txt) | 2026/12/18 |
 | AdRules DNS List | filter | [原始链接](https://raw.githubusercontent.com/Cats-Team/AdRules/main/dns.txt) | [加速链接1](https://gh-proxy.com/https://github.com/BoomRyder/AdGuardFilters/releases/download/source/AdRules_DNS_List.txt) | [加速链接2](https://ghfast.top/https://github.com/BoomRyder/AdGuardFilters/releases/download/source/AdRules_DNS_List.txt) | [加速链接3](https://github.boki.moe/https://github.com/BoomRyder/AdGuardFilters/releases/download/source/AdRules_DNS_List.txt) | 2026/12/18 |
-| CJX's Annoyance List | filter | [原始链接](https://raw.githubusercontent.com/cjx82630/cjxlist/master/cjx-annoyance.txt) | [加速链接1](https://gh-proxy.com/https://github.com/BoomRyder/AdGuardFilters/releases/download/source/CJX's_Annoyance_List.txt) | [加速链接2](https://ghfast.top/https://github.com/BoomRyder/AdGuardFilters/releases/download/source/CJX's_Annoyance_List.txt) | [加速链接3](https://github.boki.moe/https://github.com/BoomRyder/AdGuardFilters/releases/download/source/CJX's_Annoyance_List.txt) | 2026/12/07 |
+| CJX's Annoyance List | filter | [原始链接](https://raw.githubusercontent.com/cjx82630/cjxlist/master/cjx-annoyance.txt) | [加速链接1](https://gh-proxy.com/https://github.com/BoomRyder/AdGuardFilters/releases/download/source/CJXs_Annoyance_List.txt) | [加速链接2](https://ghfast.top/https://github.com/BoomRyder/AdGuardFilters/releases/download/source/CJXs_Annoyance_List.txt) | [加速链接3](https://github.boki.moe/https://github.com/BoomRyder/AdGuardFilters/releases/download/source/CJXs_Annoyance_List.txt) | 2026/12/07 |
 | EasyList | filter | [原始链接](https://easylist-downloads.adblockplus.org/easylist.txt) | [加速链接1](https://gh-proxy.com/https://github.com/BoomRyder/AdGuardFilters/releases/download/source/EasyList.txt) | [加速链接2](https://ghfast.top/https://github.com/BoomRyder/AdGuardFilters/releases/download/source/EasyList.txt) | [加速链接3](https://github.boki.moe/https://github.com/BoomRyder/AdGuardFilters/releases/download/source/EasyList.txt) | 2026/12/18 |
 | EasyList China | filter | [原始链接](https://easylist-downloads.adblockplus.org/easylistchina.txt) | [加速链接1](https://gh-proxy.com/https://github.com/BoomRyder/AdGuardFilters/releases/download/source/EasyList_China.txt) | [加速链接2](https://ghfast.top/https://github.com/BoomRyder/AdGuardFilters/releases/download/source/EasyList_China.txt) | [加速链接3](https://github.boki.moe/https://github.com/BoomRyder/AdGuardFilters/releases/download/source/EasyList_China.txt) | 2026/12/18 |
 | EasyPrivacy | filter | [原始链接](https://easylist-downloads.adblockplus.org/easyprivacy.txt) | [加速链接1](https://gh-proxy.com/https://github.com/BoomRyder/AdGuardFilters/releases/download/source/EasyPrivacy.txt) | [加速链接2](https://ghfast.top/https://github.com/BoomRyder/AdGuardFilters/releases/download/source/EasyPrivacy.txt) | [加速链接3](https://github.boki.moe/https://github.com/BoomRyder/AdGuardFilters/releases/download/source/EasyPrivacy.txt) | 2026/12/18 |
